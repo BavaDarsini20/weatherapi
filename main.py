@@ -46,21 +46,3 @@ with open(join(wellknown_path, "openapi.json"), "w") as f:
     json.dump(openapi_schema, f)
 
 
-@app.get('/api/docs')
-def api_docs():
-    """Return repository docs files as a JSON object { filename: content }.
-
-    Note: This uses `/api/docs` to avoid conflicting with FastAPI's built-in
-    Swagger UI at `/docs`.
-    """
-    docs_dir = join(current_dir, "docs")
-    if not os.path.isdir(docs_dir):
-        return {}
-    files = {}
-    for fname in sorted(os.listdir(docs_dir)):
-        fpath = join(docs_dir, fname)
-        if not os.path.isfile(fpath):
-            continue
-        with open(fpath, "r", encoding="utf-8") as f:
-            files[fname] = f.read()
-    return files

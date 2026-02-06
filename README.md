@@ -77,3 +77,19 @@ Privacy information can be found at https://privacy.microsoft.com/en-us/
 
 Microsoft and any contributors reserve all other rights, whether under their respective copyrights, patents,
 or trademarks, whether by implication, estoppel or otherwise.
+
+// ...existing code...
+{
+## Run the project — quick start
+
+Prerequisites:
+- Python 3.10+ installed
+- Git
+
+1. Create and activate a virtual environment
+```sh
+python -m venv .venv
+source .venv/bin/activate
+
+pip install -r [requirements.txt]
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
